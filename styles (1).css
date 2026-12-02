@@ -192,6 +192,13 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
+.footer {
+  text-align: center;
+  padding: 20px 16px 32px;
+  color: var(--muted);
+}
+.footer code { color: var(--text-2); }
+
 /* ---------- KPIs ---------- */
 .kpis {
   display: grid;
