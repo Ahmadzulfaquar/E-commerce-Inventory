@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Commerce Inventory Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles (1).css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>E-Commerce Inventory</h1>
+      <p class="muted">Real-time stock, reservations and reorder alerts &middot; <span id="dataSource">Loading&hellip;</span></p>
+    </div>
+    <div class="actions">
+      <span class="muted small" id="updated"></span>
+      <button id="exportBtn" class="btn" type="button">Export CSV</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Key figures -->
+    <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+    <!-- Alerts + ABC -->
+    <section class="grid two">
+      <article class="card">
+        <div class="card-head">
+          <h2>Reorder alerts</h2>
+          <span class="pill" id="alertCount">0</span>
+        </div>
+        <ul class="alerts" id="alerts"></ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>ABC classification</h2>
+          <span class="muted small">Share of annual sales value</span>
+        </div>
+        <div class="abc-wrap" id="abcChart"></div>
+      </article>
+    </section>
+
+    <!-- Category value + order pipeline -->
+    <section class="grid two">
+      <article class="card">
+        <div class="card-head">
+          <h2>Stock value by category</h2>
+          <span class="muted small">At unit cost</span>
+        </div>
+        <div id="catChart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Order pipeline</h2>
+          <span class="muted small">Orders by status</span>
+        </div>
+        <ul class="pipeline" id="pipeline"></ul>
+      </article>
+    </section>
+
+    <!-- Inventory table -->
+    <section class="card">
+      <div class="card-head wrap">
+        <h2>Stock by variant</h2>
+        <span class="muted small" id="rowCount"></span>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search name, SKU, supplier&hellip;" aria-label="Search products">
+        <select id="category" aria-label="Filter by category">
+          <option value="all">All categories</option>
+        </select>
+        <div class="chips" role="group" aria-label="Filter by stock status">
+          <button type="button" class="chip" data-status="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-status="out" aria-pressed="false">Out</button>
+          <button type="button" class="chip" data-status="low" aria-pressed="false">Low</button>
+          <button type="button" class="chip" data-status="ok" aria-pressed="false">In stock</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-key="sku" aria-sort="none">SKU</th>
+              <th data-key="name" aria-sort="none">Product</th>
+              <th data-key="category" aria-sort="none">Category</th>
+              <th data-key="onHand" class="num" aria-sort="none">On hand</th>
+              <th data-key="reserved" class="num" aria-sort="none">Reserved</th>
+              <th data-key="available" class="num" aria-sort="none">Available</th>
+              <th data-key="reorderLevel" class="num" aria-sort="none">Reorder at</th>
+              <th data-key="abc" aria-sort="none">ABC</th>
+              <th data-key="value" class="num" aria-sort="none">Value</th>
+              <th data-key="status" aria-sort="none">Status</th>
+            </tr>
+          </thead>
+          <tbody id="stockBody"></tbody>
+        </table>
+      </div>
+      <p class="formula muted small">
+        Available = On hand &minus; Reserved &nbsp;&middot;&nbsp;
+        EOQ = &radic;(2 &times; annual demand &times; order cost &divide; holding cost) &nbsp;&middot;&nbsp;
+        Reorder point = daily demand &times; lead time + safety stock
+      </p>
+    </section>
+
+    <!-- Ledger -->
+    <section class="card">
+      <div class="card-head wrap">
+        <h2>Stock movement ledger</h2>
+        <span class="muted small">Latest 10 entries</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Type</th>
+              <th>SKU</th>
+              <th class="num">Units</th>
+              <th>Reason</th>
+              <th>User</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer muted small">
+    Built from the project synopsis &middot; Sample data is shown until the Node.js/Express API is connected at <code>/api/inventory</code>.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
